@@ -2,15 +2,20 @@
 
 ## Submission repository context
 
-This repository consolidates the previously developed and completed BankIQ
-project into a new submission integration history, with the instructor's
-approval. The integration commits record when the students imported their
-confirmed responsibility packages; they do not represent the original dates
-on which the project components were developed.
+This public repository is the official BankIQ submission repository. It
+consolidates the previously developed and completed project into a new
+submission integration history, with the instructor's approval. The integration
+commits record when the students imported their confirmed responsibility
+packages; they do not represent the original dates on which the project
+components were developed.
 
 The original development repository and its authentic history remain preserved
-separately at [Ahmad150101/BankIQ](https://github.com/Ahmad150101/BankIQ).
-No model was retrained and no measured result was changed for this integration.
+separately in the private
+[Ahmad150101/BankIQ](https://github.com/Ahmad150101/BankIQ) repository, with
+access retained for the two project students. The private repository is the
+development-history record; this public repository is the official submission
+record. No model was retrained and no measured result was changed for this
+integration.
 
 Data source: UCI Bank Marketing dataset (DOI: 10.24432/C5K306, CC BY 4.0).
 The accompanying [data dictionary](data/raw/bank-names.txt) cites S. Moro,
