@@ -1,0 +1,153 @@
+{
+  "version": "1",
+  "selected": "Random Forest",
+  "thresholds": {
+    "Baseline": 0.5,
+    "Logistic Regression": 0.65,
+    "Decision Tree": 0.42,
+    "Random Forest": 0.24,
+    "KNN": 1.0,
+    "Naive Bayes": 0.99
+  },
+  "features": [
+    "age",
+    "job",
+    "marital",
+    "education",
+    "default",
+    "balance",
+    "housing",
+    "loan",
+    "contact",
+    "day",
+    "month",
+    "campaign",
+    "pdays",
+    "previous",
+    "poutcome"
+  ],
+  "categories": {
+    "job": [
+      "admin.",
+      "blue-collar",
+      "entrepreneur",
+      "housemaid",
+      "management",
+      "retired",
+      "self-employed",
+      "services",
+      "student",
+      "technician",
+      "unemployed",
+      "unknown"
+    ],
+    "marital": [
+      "divorced",
+      "married",
+      "single"
+    ],
+    "education": [
+      "primary",
+      "secondary",
+      "tertiary",
+      "unknown"
+    ],
+    "default": [
+      "no",
+      "yes"
+    ],
+    "housing": [
+      "no",
+      "yes"
+    ],
+    "loan": [
+      "no",
+      "yes"
+    ],
+    "contact": [
+      "cellular",
+      "telephone",
+      "unknown"
+    ],
+    "month": [
+      "apr",
+      "aug",
+      "dec",
+      "feb",
+      "jan",
+      "jul",
+      "jun",
+      "mar",
+      "may",
+      "nov",
+      "oct",
+      "sep"
+    ],
+    "poutcome": [
+      "failure",
+      "other",
+      "success",
+      "unknown"
+    ]
+  },
+  "prediction_moment": "Immediately before the scheduled current call, counted in campaign",
+  "seed": 42,
+  "development_size": 36168,
+  "holdout_size": 9043,
+  "provenance": "Historical stratified 80/20 split, 3 development folds, FP:FN cost 1:3",
+  "python": "3.13.17",
+  "dependencies": {
+    "scikit-learn": "1.9.1",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pandas": "3.1.2",
+    "joblib": "1.6.0",
+    "imbalanced-learn": "0.14.2"
+  },
+  "cv": [
+    {
+      "Model": "Baseline",
+      "Mean CV F1 at 0.5": 0.0,
+      "Parameters": {}
+    },
+    {
+      "Model": "Logistic Regression",
+      "Mean CV F1 at 0.5": 0.37237717257218006,
+      "Parameters": {
+        "classifier__C": 10,
+        "classifier__class_weight": "balanced"
+      }
+    },
+    {
+      "Model": "Decision Tree",
+      "Mean CV F1 at 0.5": 0.33330330390454677,
+      "Parameters": {
+        "classifier__max_depth": null,
+        "classifier__min_samples_leaf": 10
+      }
+    },
+    {
+      "Model": "Random Forest",
+      "Mean CV F1 at 0.5": 0.32093176946137014,
+      "Parameters": {
+        "classifier__max_depth": null,
+        "classifier__min_samples_leaf": 2,
+        "classifier__n_estimators": 60
+      }
+    },
+    {
+      "Model": "KNN",
+      "Mean CV F1 at 0.5": 0.30023353057040664,
+      "Parameters": {
+        "classifier__n_neighbors": 1
+      }
+    },
+    {
+      "Model": "Naive Bayes",
+      "Mean CV F1 at 0.5": 0.397089774987411,
+      "Parameters": {
+        "classifier__var_smoothing": 0.01
+      }
+    }
+  ]
+}

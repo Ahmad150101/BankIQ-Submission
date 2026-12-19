@@ -1,0 +1,18 @@
+[client]
+toolbarMode = "auto"
+
+[theme]
+base = "light"
+primaryColor = "#791B50"
+backgroundColor = "#F8F4F7"
+secondaryBackgroundColor = "#ffffff"
+textColor = "#251b23"
+borderColor = "#ded2da"
+showWidgetBorder = true
+showSidebarBorder = true
+baseRadius = "0.65rem"
+
+[theme.sidebar]
+backgroundColor = "#59143C"
+secondaryBackgroundColor = "#791B50"
+textColor = "#FFFFFF"

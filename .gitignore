@@ -1,0 +1,10 @@
+.venv*/
+__pycache__/
+.ipynb_checkpoints/
+*.log
+project_m/
+.env
+.env.*
+*.zip
+*.bundle
+.streamlit/secrets.toml

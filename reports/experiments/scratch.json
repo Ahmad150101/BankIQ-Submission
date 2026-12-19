@@ -1,0 +1,10 @@
+{
+  "training": 2000,
+  "validation": 400,
+  "k": 5,
+  "agreement": 1.0,
+  "disagreements": [],
+  "manual_prediction": [
+    1
+  ]
+}
