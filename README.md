@@ -11,7 +11,7 @@ Streamlit decision-support application.
 ## Submission history
 
 This repository consolidates previously developed project components into an
-instructor-approved submission history. Its commits record the students'
+instructor-approved submission integration history. Its commits record the students'
 package imports and subsequent documentation refinements; they do not represent
 the original development chronology. The original development history is
 preserved separately. No model was retrained and no measured result was changed
