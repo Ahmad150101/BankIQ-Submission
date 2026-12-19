@@ -1,6 +1,6 @@
-# BankIQ submission candidate verification
+# BankIQ verification record
 
-Verified on 2026-12-11 with Python 3.13.17. The separately prepared academic report and student details require final approval.
+Verified on 2026-12-11 with Python 3.13.17. The academic report and confirmed student contribution details are included with the submission.
 
 ## Executed checks
 
@@ -37,4 +37,4 @@ Open http://localhost:8501. README describes how to reproduce the full study sep
 - The simulator matched saved development metrics at 0.10, 0.24 and 0.55; reset returned to 0.24 and the saved deployment threshold remained 0.24.
 - The KNN lab confirmed the class-0 tie, class-1 majority, sorted distances and reset after changing coordinates and K.
 - Opened all three new panels in the browser in Light and Dark. CSV upload and scoring were exercised by AppTest.
-- No project model was fitted or rewritten. The original submission candidate stays available as a backup.
+- No project model was fitted or rewritten during these verification checks.

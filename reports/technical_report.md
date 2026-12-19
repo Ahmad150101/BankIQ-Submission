@@ -46,7 +46,7 @@ After freezing the configuration, the selected model faces three offline scenari
 
 ## 6. Results and limits
 
-The [measured results](results.md) form the results section of this draft. The full holdout comparison includes confusion counts, accuracy, precision, recall, F1, ROC-AUC, and Brier loss. The plots include ROC curves and per-model confusion matrices. A recommendation to call is a model-based prioritization signal and does not measure the incremental effect of the call. The historical single-institution data may not represent current customers or other institutions. Age, education and occupation may encode demographic differences. A future deployment would require an independent prospective evaluation, subgroup monitoring, verified scheduling data, privacy review, and operational cost estimates.
+The [measured results](results.md) form the results section of this report. The full holdout comparison includes confusion counts, accuracy, precision, recall, F1, ROC-AUC, and Brier loss. The plots include ROC curves and per-model confusion matrices. A recommendation to call is a model-based prioritization signal and does not measure the incremental effect of the call. The historical single-institution data may not represent current customers or other institutions. Age, education and occupation may encode demographic differences. A future deployment would require an independent prospective evaluation, subgroup monitoring, verified scheduling data, privacy review, and operational cost estimates.
 
 ![Holdout ROC curves](experiments/roc.png)
 

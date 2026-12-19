@@ -1,83 +1,88 @@
-# BankIQ — Bank Marketing Customer Subscription Prediction
+# BankIQ — Bank Marketing Decision Support
 
-## Submission repository context
+BankIQ is an academic machine-learning project for prioritizing scheduled
+term-deposit marketing calls. It combines a reproducible evaluation workflow,
+five fitted classifiers, a NumPy K-nearest-neighbors implementation, and a
+Streamlit decision-support application.
 
-This public repository is the official BankIQ submission repository. It
-consolidates the previously developed and completed project into a new
-submission integration history, with the instructor's approval. The integration
-commits record when the students imported their confirmed responsibility
-packages; they do not represent the original dates on which the project
-components were developed.
+**Official submission:**
+[github.com/Ahmad150101/BankIQ-Submission](https://github.com/Ahmad150101/BankIQ-Submission)
 
-The original development repository and its authentic history remain preserved
-separately in the private
-[Ahmad150101/BankIQ](https://github.com/Ahmad150101/BankIQ) repository, with
-access retained for the two project students. The private repository is the
-development-history record; this public repository is the official submission
-record. No model was retrained and no measured result was changed for this
-integration.
+## Submission history
 
-Data source: UCI Bank Marketing dataset (DOI: 10.24432/C5K306, CC BY 4.0).
-The accompanying [data dictionary](data/raw/bank-names.txt) cites S. Moro,
-R. Laureano and P. Cortez (2011), *Using Data Mining for Bank Direct Marketing:
-An Application of the CRISP-DM Methodology*, ESM 2011, pp. 117–121.
+This repository consolidates previously developed project components into an
+instructor-approved submission history. Its commits record the students'
+package imports and subsequent documentation refinements; they do not represent
+the original development chronology. The original development history is
+preserved separately. No model was retrained and no measured result was changed
+to create this repository.
 
-A Streamlit decision-support prototype for prioritizing scheduled bank marketing calls. The selected Random Forest uses a score threshold of 0.24. Scores are uncalibrated.
+## Students and responsibilities
 
-## Students and responsibility allocation
+| Student | Student ID | Confirmed share | Primary responsibilities |
+|---|---:|---:|---|
+| Ahmad Janem | 12323838 | 50% | Final leakage-aware workflow, model comparison and selection, NumPy KNN verification, controlled and robustness experiments, application enhancements, and final verification. |
+| Mostfa Salah | 12324676 | 50% | Initial data understanding and EDA, original preprocessing, feature preparation and imbalance treatment, initial classifier training and tuning, original model artifacts, and initial Streamlit application. |
 
-| Student | GitHub | Confirmed responsibility |
-|---|---|---:|
-| Ahmad Janem | [@Ahmad150101](https://github.com/Ahmad150101) | 50% |
-| Mostfa Salah | [@Mustafa-Salah1](https://github.com/Mustafa-Salah1) | 50% |
+The detailed confirmed allocation is recorded in
+[CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
-Both students confirmed this equal allocation. The detailed division of work is
-recorded in [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
+## Dataset and prediction task
 
-| Path | Purpose |
-|---|---|
-| `data/raw/` | Original UCI data and data dictionary |
-| `notebooks/` | Historical EDA and preprocessing notebooks. The latter can overwrite legacy models if run. |
-| `src/run_experiments.py` | Final reproducible training and evaluation entry point |
-| `src/knn_numpy.py` | NumPy KNN implementation |
-| `src/check_application.py` | Lightweight Streamlit AppTest checks |
-| `models/` | Versioned application bundle and legacy models |
-| `reports/` | Methodology, measured results, figures, experiment log and checkpoint |
-| `app/app.py` | Streamlit entry point |
+The project uses the UCI Bank Marketing dataset: 45,211 historical campaign
+records with 5,289 positive term-deposit subscriptions (11.70%). The prediction
+is made before a scheduled call. Completed call duration is excluded to prevent
+target leakage.
 
-## Optional features
+Dataset reference: S. Moro, P. Rita, and P. Cortez, *Bank Marketing*, UCI
+Machine Learning Repository, DOI
+[10.24432/C5K306](https://doi.org/10.24432/C5K306), CC BY 4.0. The included
+[data dictionary](data/raw/bank-names.txt) cites Moro, Laureano, and Cortez
+(2011), “Using Data Mining for Bank Direct Marketing: An Application of the
+CRISP-DM Methodology.”
 
-In **Customer Prediction → Batch CSV**, download the synthetic template, upload
-up to 2,000 records (1 MiB), choose a saved model, and export scored valid rows.
-Blank feature values use the fitted imputers. Extra fields, including identifiers,
-`duration`, and `y`, are ignored. Invalid rows are listed by logical CSV row number.
-Use synthetic data for demonstrations. Uploaded records are processed in the session.
+## Features
 
-In **Charts → Threshold analysis**, explore measured development thresholds and
-illustrative costs. Deployment remains at the frozen Random Forest threshold of
-0.24. **Charts → KNN laboratory** demonstrates nearest neighbors and vote ties on
-synthetic points using the original NumPy implementation.
+- Streamlit workflow with dashboard, prediction form, model comparison,
+  threshold analysis, and project documentation.
+- Five saved classifiers: Logistic Regression, Decision Tree, Random Forest,
+  KNN, and Gaussian Naive Bayes.
+- NumPy KNN implementation with manual and sklearn agreement checks.
+- Batch CSV scoring with validation and export.
+- Controlled scaling, PCA, complexity, threshold, calibration, cost-sensitivity,
+  and robustness experiments.
+- Saved datasets, models, holdout indices, figures, experiment tables, and
+  verification scripts for reproducibility.
 
-## Setup, test and launch
+## Measured holdout results
 
-From the project root, create a Python 3.13 virtual environment named `.venv`.
-On Windows PowerShell:
+The frozen historical holdout contains 9,043 records. Thresholds were selected
+from development data before holdout scoring.
+
+| Model | Threshold | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|---:|---:|
+| Majority baseline | 0.50 | 0.883 | 0.000 | 0.000 | 0.000 | 0.500 |
+| Logistic Regression | 0.65 | 0.875 | 0.463 | 0.435 | 0.449 | 0.772 |
+| Decision Tree | 0.42 | 0.877 | 0.464 | 0.337 | 0.391 | 0.719 |
+| Random Forest | 0.24 | 0.869 | 0.449 | 0.520 | 0.482 | 0.798 |
+| KNN | 1.00 | 0.844 | 0.320 | 0.295 | 0.307 | 0.606 |
+| Gaussian Naive Bayes | 0.99 | 0.876 | 0.463 | 0.367 | 0.409 | 0.756 |
+
+Random Forest was selected using the development operating point for an
+illustrative false-positive:false-negative cost ratio of 1:3. Its holdout cost
+was 0.243 units per record, compared with 0.351 for the majority baseline.
+Scores are uncalibrated and recommendations are prioritization signals, not
+guaranteed subscriptions or causal estimates of call effectiveness.
+
+## Installation and verification
+
+Python 3.13 is required. From a fresh clone:
 
 ```powershell
+git clone https://github.com/Ahmad150101/BankIQ-Submission.git
+cd BankIQ-Submission
 py -3.13 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-```
-
-On macOS or Linux:
-
-```bash
-python3.13 -m venv .venv
-source .venv/bin/activate
-```
-
-With the environment active:
-
-```text
 python -m pip install -r requirements.txt
 python -m pip check
 python src/check_science.py
@@ -85,12 +90,32 @@ python src/check_application.py
 python -m streamlit run app/app.py --server.port 8501
 ```
 
-Open http://localhost:8501. BankIQ's sidebar Appearance control switches between Light and Dark for the current session. Testing and launch require `models/bank_marketing_v1.joblib` and the experiment tables. A lightweight review ZIP may omit the model bundle.
+On macOS or Linux, create the environment with `python3.13 -m venv .venv`
+and activate it with `source .venv/bin/activate`. Open
+[http://localhost:8501](http://localhost:8501) after the server starts.
 
-To reproduce the study, run the following command in a separate project copy. It trains the candidates and replaces the generated bundle and experiment outputs in that copy. The historical notebooks are optional reading.
+## Repository structure
 
-```text
-python src/run_experiments.py
-```
+| Path | Contents |
+|---|---|
+| `app/` | Streamlit application and CSS |
+| `data/raw/` | UCI dataset and data dictionary |
+| `models/` | Final application bundle and preserved legacy models |
+| `notebooks/` | Original EDA and preprocessing notebooks |
+| `reports/` | Technical reports, measured results, figures, and experiment records |
+| `src/` | Experiment, verification, batch-scoring, and NumPy KNN scripts |
 
-See the [technical report](reports/technical_report.md) for the historical holdout limitation, operating-cost assumptions, and confirmed individual contributions.
+## Limitations and reproduction
+
+The holdout has historical exposure and is not an independent external test.
+The data come from one institution and may not represent current customers or
+other populations. A random row split cannot rule out repeated-customer overlap,
+the operating costs are illustrative, and fairness, privacy, calibration, and
+prospective performance require further evaluation.
+
+The verification scripts use saved artifacts and do not retrain models. Full
+reproduction with `python src/run_experiments.py` retrains candidates and
+replaces generated outputs, so run it only in a separate project copy. See
+[the technical report](reports/technical_report.md) and
+[measured results](reports/results.md) for methodology, provenance, and detailed
+limitations.
